@@ -1,0 +1,24 @@
+{
+  "name": "3aweni",
+  "version": "2.0.0",
+  "private": true,
+  "description": "3aweni crowdfunding platform — NestJS + Next.js rewrite",
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "scripts": {
+    "build": "pnpm -r --parallel build",
+    "dev": "pnpm -r --parallel --stream dev",
+    "dev:api": "pnpm --filter @3aweni/api dev",
+    "dev:web": "pnpm --filter @3aweni/web dev",
+    "lint": "pnpm -r --parallel lint",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "test": "pnpm -r --parallel test",
+    "format": "prettier --write \"**/*.{ts,tsx,js,json,md}\""
+  },
+  "devDependencies": {
+    "prettier": "^3.2.5",
+    "typescript": "^5.4.5"
+  }
+}
