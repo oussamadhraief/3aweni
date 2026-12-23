@@ -20,7 +20,7 @@ export class User {
   @Prop({ default: '' })
   image?: string;
 
-  @Prop({ enum: ['user', 'admin'], default: 'user' })
+  @Prop({ type: String, enum: ['user', 'admin'], default: 'user' })
   role!: 'user' | 'admin';
 
   @Prop({ default: false })
@@ -44,4 +44,3 @@ export class User {
 
 export const UserSchema = SchemaFactory.createForClass(User);
 
-UserSchema.index({ email: 1 }, { unique: true });
