@@ -1,5 +1,10 @@
 import { z } from 'zod';
 
+const envBoolean = z.preprocess(
+  (value) => value === 'true' ? true : value === 'false' ? false : value,
+  z.boolean(),
+);
+
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
   PORT: z.coerce.number().default(5000),
@@ -11,7 +16,7 @@ const envSchema = z.object({
   JWT_REFRESH_TTL: z.string().default('7d'),
   MAIL_HOST: z.string().default('localhost'),
   MAIL_PORT: z.coerce.number().default(1025),
-  MAIL_SECURE: z.coerce.boolean().default(false),
+  MAIL_SECURE: envBoolean.default(false),
   MAIL_USER: z.string().optional(),
   MAIL_PASSWORD: z.string().optional(),
   MAIL_FROM: z.string().default('3aweni <no-reply@3aweni.tn>'),
@@ -22,7 +27,7 @@ const envSchema = z.object({
   STRIPE_SECRET_KEY: z.string().optional(),
   STRIPE_WEBHOOK_SECRET: z.string().optional(),
   COOKIE_DOMAIN: z.string().optional(),
-  COOKIE_SECURE: z.coerce.boolean().default(false),
+  COOKIE_SECURE: envBoolean.default(false),
 });
 
 export type AppEnv = z.infer<typeof envSchema>;
