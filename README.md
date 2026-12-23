@@ -20,4 +20,24 @@ A crowdfunding platform where users can create fundraising campaigns, discover c
 - **Infrastructure:** Docker, pnpm workspaces
 - **Payments:** Konnect integration and Stripe-ready payment abstraction
 
+## Screenshots
+
+Screenshots from the original implementation, as documented in the [portfolio case study](https://www.oussama-dhraief.com/projects/aweni).
+
+![Aweni landing page](https://www.oussama-dhraief.com/3aweni/homepage-hero.png)
+
+![Aweni fundraising dashboard](https://www.oussama-dhraief.com/art-direction/sources/3aweni-2-png.webp)
+
+## Getting started and verification
+
 For the latest implementation, installation instructions, architecture and development commands, see the [v2 documentation](./v2/README.md).
+
+To check the v2 workspace locally:
+
+```bash
+cd v2
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm run typecheck
+```
+
+GitHub Actions runs this TypeScript check on pushes and pull requests. This does not replace functional or integration testing.
