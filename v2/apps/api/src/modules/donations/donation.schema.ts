@@ -23,7 +23,7 @@ export class Donation {
   @Prop({ default: '', maxlength: 150 })
   message!: string;
 
-  @Prop({ enum: ['pending', 'succeeded', 'failed'], default: 'succeeded', index: true })
+  @Prop({ type: String, enum: ['pending', 'succeeded', 'failed'], default: 'succeeded', index: true })
   status!: 'pending' | 'succeeded' | 'failed';
 
   @Prop()
