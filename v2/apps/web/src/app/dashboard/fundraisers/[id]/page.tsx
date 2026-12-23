@@ -1,5 +1,7 @@
 'use client';
 
+import type { z } from 'zod';
+
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -20,7 +22,7 @@ import { ImageUploader } from '@/components/media/ImageUploader';
 
 export default function EditFundraiserPage() {
   const params = useParams<{ id: string }>();
-  const form = useForm<UpdateFundraiserInput>({
+  const form = useForm<z.input<typeof updateFundraiserSchema>, unknown, UpdateFundraiserInput>({
     resolver: zodResolver(updateFundraiserSchema),
   });
 
