@@ -3,15 +3,15 @@
   "version": "2.0.0",
   "private": true,
   "description": "3aweni crowdfunding platform — NestJS + Next.js rewrite",
-  "packageManager": "pnpm@9.0.0",
+  "packageManager": "pnpm@11.25.0",
   "engines": {
-    "node": ">=18.17.0"
+    "node": ">=22.13.0"
   },
   "scripts": {
-    "build": "pnpm -r --parallel build",
-    "dev": "pnpm -r --parallel --stream dev",
-    "dev:api": "pnpm --filter @3aweni/api dev",
-    "dev:web": "pnpm --filter @3aweni/web dev",
+    "build": "pnpm --filter @3aweni/api build && pnpm --filter @3aweni/web build",
+    "dev": "pnpm --filter @3aweni/shared build && pnpm -r --parallel --stream dev",
+    "dev:api": "pnpm --filter @3aweni/shared build && pnpm --filter @3aweni/api dev",
+    "dev:web": "pnpm --filter @3aweni/shared build && pnpm --filter @3aweni/web dev",
     "lint": "pnpm -r --parallel lint",
     "typecheck": "pnpm -r --parallel typecheck",
     "test": "pnpm -r --parallel test",
