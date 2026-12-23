@@ -1,13 +1,11 @@
 import '../styles/globals.css';
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import '@fontsource-variable/inter';
 import { Toaster } from 'sonner';
 import { getSessionUser } from '@/lib/server-api';
 import { AuthProvider } from '@/contexts/AuthProvider';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
-
-const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
 export const metadata: Metadata = {
   title: '3aweni — Crowdfunding for Tunisia',
@@ -19,7 +17,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const user = await getSessionUser();
 
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en">
       <body className="flex min-h-screen flex-col">
         <AuthProvider initialUser={user}>
           <Navbar />
