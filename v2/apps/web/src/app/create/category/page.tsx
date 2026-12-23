@@ -25,7 +25,7 @@ type Values = z.infer<typeof schema>;
 export default function CategoryStep() {
   const { draft, update } = useCreateFundraiser();
   const router = useRouter();
-  const form = useForm<Values>({
+  const form = useForm<z.input<typeof schema>, unknown, Values>({
     resolver: zodResolver(schema),
     defaultValues: {
       category: draft.category,
