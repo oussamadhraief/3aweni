@@ -1,5 +1,7 @@
 'use client';
 
+import type { z } from 'zod';
+
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useRouter } from 'next/navigation';
@@ -21,7 +23,7 @@ export default function AccountStep() {
   const { setUser } = useAuth();
   const router = useRouter();
 
-  const form = useForm<CreateFundraiserWithRegisterInput>({
+  const form = useForm<z.input<typeof createFundraiserWithRegisterSchema>, unknown, CreateFundraiserWithRegisterInput>({
     resolver: zodResolver(createFundraiserWithRegisterSchema),
     defaultValues: draft as CreateFundraiserWithRegisterInput,
   });
