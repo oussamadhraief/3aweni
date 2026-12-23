@@ -38,6 +38,8 @@ To check the v2 workspace locally:
 cd v2
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm run typecheck
+pnpm run test
+pnpm run build
 ```
 
-GitHub Actions runs this TypeScript check on pushes and pull requests. This does not replace functional or integration testing.
+GitHub Actions runs TypeScript checks, unit tests and production builds on pushes and pull requests. These checks do not replace full database, payment and other integration testing.

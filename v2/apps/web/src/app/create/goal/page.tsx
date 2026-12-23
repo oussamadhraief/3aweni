@@ -1,5 +1,7 @@
 'use client';
 
+import type { z } from 'zod';
+
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useRouter } from 'next/navigation';
@@ -16,7 +18,7 @@ export default function GoalStep() {
   const { user } = useAuth();
   const router = useRouter();
 
-  const form = useForm<CreateFundraiserInput>({
+  const form = useForm<z.input<typeof createFundraiserSchema>, unknown, CreateFundraiserInput>({
     resolver: zodResolver(createFundraiserSchema),
     defaultValues: draft as CreateFundraiserInput,
   });

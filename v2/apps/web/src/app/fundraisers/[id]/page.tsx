@@ -18,10 +18,11 @@ type SingleView = {
   firstDonation: { user?: PublicUser | null; amount: number } | null;
 };
 
-export default async function FundraiserPage({ params }: { params: { id: string } }) {
+export default async function FundraiserPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   let data: SingleView;
   try {
-    data = await serverFetch<SingleView>(`/api/fundraisers/${params.id}/view`);
+    data = await serverFetch<SingleView>(`/api/fundraisers/${id}/view`);
   } catch {
     notFound();
   }

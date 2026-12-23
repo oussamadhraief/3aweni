@@ -66,7 +66,7 @@ export class AuthService {
   }
 
   applyAuthCookies(res: Response, tokens: TokenPair): void {
-    const secure = this.config.get<string>('COOKIE_SECURE') === 'true';
+    const secure = this.config.get<boolean>('COOKIE_SECURE') === true;
     const domain = this.config.get<string>('COOKIE_DOMAIN') || undefined;
     res.cookie('access_token', tokens.accessToken, {
       httpOnly: true,

@@ -4,8 +4,8 @@ import { CATEGORY_LABELS, FUNDRAISER_CATEGORIES, type FundraiserCategory } from 
 import { serverFetch } from '@/lib/server-api';
 import { FundraiserCard, FundraiserCardData } from '@/components/fundraisers/FundraiserCard';
 
-export default async function CategoryPage({ params }: { params: { category: string } }) {
-  const category = params.category as FundraiserCategory;
+export default async function CategoryPage({ params }: { params: Promise<{ category: string }> }) {
+  const category = (await params).category as FundraiserCategory;
   if (!FUNDRAISER_CATEGORIES.includes(category)) notFound();
 
   const data = await serverFetch<{ items: FundraiserCardData[] }>(

@@ -1,5 +1,7 @@
 'use client';
 
+import type { z } from 'zod';
+
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -26,7 +28,7 @@ export default function DonatePage() {
       .catch(() => setFundraiser(null));
   }, [params.id]);
 
-  const form = useForm<CreateDonationInput>({
+  const form = useForm<z.input<typeof createDonationSchema>, unknown, CreateDonationInput>({
     resolver: zodResolver(createDonationSchema),
     defaultValues: { amount: 50, tip: 0, incognito: false, message: '' },
   });

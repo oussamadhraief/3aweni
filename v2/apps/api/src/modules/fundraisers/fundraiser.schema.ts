@@ -6,28 +6,28 @@ export type FundraiserDocument = HydratedDocument<Fundraiser>;
 
 @Schema({ timestamps: true, collection: 'fundraisers' })
 export class Fundraiser {
-  @Prop({ required: true, enum: FUNDRAISER_CATEGORIES })
+  @Prop({ type: String, required: true, enum: FUNDRAISER_CATEGORIES })
   category!: (typeof FUNDRAISER_CATEGORIES)[number];
 
   @Prop({ type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, index: true })
   user!: mongoose.Types.ObjectId;
 
-  @Prop({ required: true, enum: TUNISIAN_STATES })
+  @Prop({ type: String, required: true, enum: TUNISIAN_STATES })
   state!: (typeof TUNISIAN_STATES)[number];
 
   @Prop({ required: true, trim: true })
   zipCode!: number;
 
-  @Prop({ required: true, enum: ['Forme', 'Forsomeone'] })
+  @Prop({ type: String, required: true, enum: ['Forme', 'Forsomeone'] })
   type!: 'Forme' | 'Forsomeone';
 
   @Prop({ required: true, min: 50, max: 1_000_000 })
   goal!: number;
 
-  @Prop({ default: null })
+  @Prop({ type: String, default: null })
   description?: string | null;
 
-  @Prop({ default: null })
+  @Prop({ type: String, default: null })
   image?: string | null;
 
   @Prop({ required: true, minlength: 4, maxlength: 150 })

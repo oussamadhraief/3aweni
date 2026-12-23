@@ -1,4 +1,4 @@
-name: Aweni v2 TypeScript check
+name: Aweni v2 verification
 on:
   push:
   pull_request:
@@ -8,7 +8,7 @@ permissions:
 jobs:
   typecheck:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: v2
@@ -20,3 +20,8 @@ jobs:
       - run: npm install -g pnpm@11.25.0
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm run typecheck
+      - run: pnpm run test
+      - run: pnpm run build
+        env:
+          NEXT_PUBLIC_API_URL: http://127.0.0.1:5000
+          NEXT_TELEMETRY_DISABLED: "1"

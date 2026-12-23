@@ -3,15 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "description": "3aweni NestJS API",
-  "main": "dist/main.js",
+  "main": "dist/apps/api/src/main.js",
   "scripts": {
-    "build": "nest build",
+    "build": "pnpm --filter @3aweni/shared build && nest build",
     "dev": "nest start --watch",
-    "start": "node dist/main.js",
-    "start:prod": "node dist/main.js",
+    "start": "node dist/apps/api/src/main.js",
+    "start:prod": "node dist/apps/api/src/main.js",
     "lint": "eslint \"src/**/*.ts\"",
     "typecheck": "tsc --noEmit",
-    "test": "jest --passWithNoTests"
+    "test": "jest --runInBand"
   },
   "dependencies": {
     "@3aweni/shared": "workspace:*",
@@ -30,15 +30,15 @@
     "cloudinary": "^2.2.0",
     "cookie-parser": "^1.4.6",
     "helmet": "^7.1.0",
-    "mongoose": "^8.3.4",
-    "nodemailer": "^6.9.13",
+    "mongoose": "^8.24.15",
+    "nodemailer": "^10.6.11",
     "passport": "^0.7.0",
     "passport-jwt": "^4.0.1",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
-    "socket.io": "^4.7.5",
+    "socket.io": "^4.8.4",
     "stripe": "^15.5.0",
-    "zod": "^3.23.8"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@nestjs/cli": "^10.3.2",
